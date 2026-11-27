@@ -1,0 +1,159 @@
+.mega,
+.mega__list {
+  height: 100%;
+}
+
+.mega__list {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(1.5rem, 3.5vw, 3.25rem);
+}
+
+/* The item fills the full header height so there is no hover gap above the panel. */
+.mega__item {
+  display: flex;
+  align-items: stretch;
+}
+
+.mega__trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding-inline: var(--space-1);
+  font-size: var(--text-md);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.mega__trigger::after {
+  content: '';
+  position: absolute;
+  left: var(--space-1);
+  right: var(--space-1);
+  bottom: 1.15rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+
+.mega__trigger:hover::after,
+.mega__trigger[aria-expanded='true']::after,
+.mega__trigger.active::after {
+  transform: scaleX(1);
+}
+
+.mega__chevron {
+  transition: transform var(--dur) var(--ease);
+}
+
+.mega__trigger[aria-expanded='true'] .mega__chevron {
+  transform: rotate(180deg);
+}
+
+/* ---------- Panel ---------- */
+
+.mega__panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    visibility 0s linear var(--dur);
+}
+
+.mega__panel[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.mega__inner {
+  display: flex;
+  gap: var(--space-16);
+  padding-block: var(--space-10);
+}
+
+.mega__groups {
+  display: flex;
+  flex: 1;
+  gap: var(--space-16);
+}
+
+.mega__group {
+  min-width: 11rem;
+}
+
+.mega__heading {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  line-height: 1.2;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.mega__heading:hover {
+  color: var(--color-accent);
+}
+
+.mega__links {
+  display: grid;
+  gap: var(--space-2) var(--space-12);
+}
+
+.mega__links--cols-2 {
+  grid-template-columns: repeat(2, max-content);
+}
+
+.mega__link {
+  display: inline-block;
+  padding-block: var(--space-1);
+  color: var(--color-text-muted);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.mega__link:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.mega__blurb {
+  max-width: 15rem;
+  color: var(--color-text-muted);
+}
+
+.mega__feature {
+  flex: 0 0 clamp(16rem, 26vw, 21rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  background: var(--color-linen);
+}
+
+.mega__feature-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+}
+
+.mega__feature-text {
+  color: var(--color-text-muted);
+}

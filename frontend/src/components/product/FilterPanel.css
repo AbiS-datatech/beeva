@@ -1,0 +1,149 @@
+.filter-group {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.filter-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.filter-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-group summary::after {
+  content: '+';
+  font-size: var(--text-lg);
+  font-weight: 400;
+}
+
+.filter-group[open] summary::after {
+  content: '\2212';
+}
+
+.filter-group__body {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-5);
+}
+
+.filter-group__body--chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.filter-group__hint {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.filter-check,
+.filter-radio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.25rem;
+  cursor: pointer;
+}
+
+.filter-check input,
+.filter-radio input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.filter-check__swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-pill);
+}
+
+.filter-check__label {
+  flex: 1;
+}
+
+.filter-check__count {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.filter-check--empty {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.size-chip {
+  position: relative;
+  cursor: pointer;
+}
+
+.size-chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: inherit;
+}
+
+.size-chip span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  height: 2.5rem;
+  padding-inline: var(--space-3);
+  font-size: var(--text-sm);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.size-chip input:checked + span {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.size-chip input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.size-chip--empty {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.price-range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.price-range label {
+  flex: 1;
+  min-width: 0;
+}
+
+.price-range input {
+  width: 100%;
+  height: 2.5rem;
+  padding-inline: var(--space-3);
+  background: var(--color-paper);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+}

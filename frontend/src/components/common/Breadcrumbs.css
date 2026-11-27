@@ -1,0 +1,23 @@
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.breadcrumbs__item + .breadcrumbs__item::before {
+  content: '/';
+  margin-right: var(--space-2);
+  color: var(--color-line-strong);
+}
+
+.breadcrumbs__item a:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.breadcrumbs__item [aria-current='page'] {
+  color: var(--color-ink);
+}

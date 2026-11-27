@@ -1,0 +1,31 @@
+.newsletter-band {
+  margin-top: var(--space-16);
+  /* Sit directly above the footer, cancelling the footer's own top margin */
+  margin-bottom: calc(var(--space-24) * -1);
+  background: var(--color-linen);
+}
+
+.newsletter-band__inner {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+  padding-block: var(--space-16);
+}
+
+.newsletter-band__title {
+  font-size: var(--text-3xl);
+}
+
+.newsletter-band__text {
+  max-width: 28rem;
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 768px) {
+  .newsletter-band__inner {
+    grid-template-columns: 1fr minmax(18rem, 28rem);
+    gap: var(--space-16);
+    padding-block: var(--space-20);
+  }
+}

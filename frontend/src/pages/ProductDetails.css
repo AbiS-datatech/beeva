@@ -1,0 +1,124 @@
+.details {
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.details__layout {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-6);
+}
+
+.details__info {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.details__category {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.details__title {
+  font-size: var(--text-3xl);
+}
+
+.details__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.details__current {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.details__original {
+  color: var(--color-text-muted);
+}
+
+.details__discount {
+  padding: 0.15rem 0.55rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.details__description {
+  max-width: 34rem;
+  color: var(--color-text-muted);
+}
+
+.details__facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.details__facts div {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--space-3);
+}
+
+.details__facts dt {
+  font-weight: 600;
+}
+
+.details__facts dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.details__related {
+  padding-top: var(--space-16);
+}
+
+.details--loading {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-12);
+}
+
+.details__skeleton-image {
+  aspect-ratio: 4 / 5;
+  background: var(--color-linen);
+  border-radius: var(--radius-sm);
+}
+
+.details__skeleton-lines {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.details__skeleton-lines div {
+  height: 1.5rem;
+  background: var(--color-linen);
+  border-radius: var(--radius-sm);
+}
+
+@media (min-width: 1024px) {
+  .details__layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .details--loading {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .details__info {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+}
+
+.details__rating { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-muted); }
+.details__rating:hover { color: var(--color-ink); }

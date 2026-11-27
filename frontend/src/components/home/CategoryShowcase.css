@@ -1,0 +1,27 @@
+.home-section {
+  padding-block: var(--space-12);
+}
+
+.category-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.category-grid__card {
+  aspect-ratio: 5 / 4;
+}
+
+@media (min-width: 768px) {
+  .home-section {
+    padding-block: var(--space-16);
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .category-grid__card {
+    aspect-ratio: 3 / 4;
+  }
+}

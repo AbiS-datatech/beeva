@@ -1,0 +1,31 @@
+.logo {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  font-optical-sizing: auto;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  /* Offset the trailing letter-space so the wordmark centres optically */
+  margin-right: -0.22em;
+  color: var(--color-ink);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.logo:hover {
+  color: var(--color-accent);
+}
+
+.logo--light {
+  color: var(--color-paper);
+}
+
+.logo--light:hover {
+  color: var(--color-accent-soft);
+}
+
+@media (min-width: 1024px) {
+  .logo {
+    font-size: 2rem;
+  }
+}

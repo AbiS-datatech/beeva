@@ -1,0 +1,90 @@
+/* ==========================================================================
+   BÉEVA design tokens
+   Responsive breakpoints (CSS variables cannot be used inside @media, so
+   these values are repeated in the component stylesheets):
+     sm 640px | md 768px | lg 1024px (desktop mega menu) | xl 1280px
+   ========================================================================== */
+
+:root {
+  /* Colour: warm neutrals, near-black ink, one muted accent */
+  --color-bone: #f6f3ef; /* page background */
+  --color-linen: #ece6de; /* alternate sections, feature panels */
+  --color-paper: #fcfbf9; /* raised surfaces: menus, cards, inputs */
+  --color-ink: #1b1917; /* text, dark surfaces */
+  --color-stone: #6a635b; /* secondary text */
+  --color-line: #ded7cc; /* borders and dividers */
+  --color-line-strong: #bdb4a7;
+  --color-accent: #6f3b47; /* muted mulberry, the only accent */
+  --color-accent-hover: #592e38;
+  --color-accent-soft: #ebdddf;
+  --color-success: #3f6b4f;
+  --color-danger: #a3382f;
+
+  --color-bg: var(--color-bone);
+  --color-surface: var(--color-paper);
+  --color-text: var(--color-ink);
+  --color-text-muted: var(--color-stone);
+
+  /* Typography */
+  --font-serif: 'Bodoni Moda', 'Playfair Display', Didot, Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost', 'Helvetica Neue', Arial, system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --text-3xl: clamp(2.25rem, 1.7rem + 2vw, 3.25rem);
+  --text-4xl: clamp(2.75rem, 2rem + 3.5vw, 4.75rem);
+
+  --leading-tight: 1.12;
+  --leading-body: 1.6;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-max: 1320px;
+  --container-pad: clamp(1rem, 4vw, 2.5rem);
+  --header-h: 4.25rem;
+
+  /* Shape: small radius for controls, pill for icon buttons and badges */
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(27, 25, 23, 0.06);
+  --shadow-md: 0 10px 30px -12px rgba(27, 25, 23, 0.22);
+  --shadow-lg: 0 28px 50px -24px rgba(27, 25, 23, 0.3);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 260ms;
+
+  /* Stacking */
+  --z-header: 100;
+  --z-overlay: 190;
+  --z-drawer: 200;
+  --z-skip: 300;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 4.75rem;
+  }
+}
