@@ -28,11 +28,17 @@ class Config:
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
-        "pool_pre_ping": True,
-        "pool_recycle": 280,
-        "connect_args": {"init_command": "SET time_zone = '+00:00'"},
-    }
-
+    "pool_pre_ping": True,
+    "pool_recycle": 280,
+    "connect_args": {
+        "init_command": "SET time_zone = '+00:00'",
+        "ssl": {
+    "ca": os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "isrgrootx1.pem")
+    )
+},
+    },
+}
     @classmethod
     def load_secrets(cls):
         cls.SECRET_KEY = _required("SECRET_KEY")
