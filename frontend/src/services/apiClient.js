@@ -5,7 +5,9 @@
  * - Reports expired or invalid sessions through a handler registered by AuthProvider.
  */
 
-const BASE_URL = (import.meta.env.VITE_API_URL ?? 'http://localhost:5000/api').replace(/\/$/, '');
+const BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api')
+  .replace(/\/+$/, '')
+  .replace(/\/api$/i, '') + '/api';
 const TOKEN_KEY = 'beeva.token';
 
 export class ApiError extends Error {
